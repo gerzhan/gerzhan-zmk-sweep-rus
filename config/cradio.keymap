@@ -97,12 +97,29 @@ behaviors {
             bindings = <&kp LG(SPACE) &to 3>;
         };
 
-        // Переключение на EN (Win: Win+Space + слой BASE_WIN)
-
+        // Переключение языка на EN (Win: Win+Space + слой BASE_WIN)
         to_en_win: to_en_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LG(SPACE) &to 1>;
+        };
+
+         //Переключение на macOS (BT Профиль 0) + переход на слой BASE_MAC
+        bt_mac: bt_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&bt BT_SEL 0>, <&to BASE_MAC>;
+        };
+
+        // Переключение на Windows (BT Профиль 1) + переход на слой BASE_WIN
+        bt_win: bt_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&bt BT_SEL 1>, <&to BASE_WIN>;
         };
     };
 
@@ -265,7 +282,7 @@ behaviors {
 
         func_layer {
             bindings = <
-&kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN  &none         &to 0         &to 1         &none     &none
+&kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN  &bt_mac       &bt_win         &to 1         &bootloader     &studio_unlock
 &kp F11  &kp F4  &kp F5  &kp F6  &none      &none         &kp RSHFT     &kp RGUI      &kp RALT  &kp RCTRL
 &kp F10  &kp F1  &kp F2  &kp F3  &none      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none     &bt BT_CLR
                          &none   &none      &none         &trans
