@@ -3,9 +3,10 @@
 
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 2500  // 600
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 20    // 10
+
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
 
 #define BASE_MAC    0
 #define BASE_WIN    1
@@ -33,24 +34,31 @@
 / {
     macros {
         // Переключение на RU (Mac: Cmd+Space + слой BASE_RU_MAC)
+
         to_ru_mac: to_ru_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LG(SPACE) &to BASE_RU_MAC>;
         };
+
         // Переключение на EN (Mac: Cmd+Space + слой BASE_MAC)
+
         to_en_mac: to_en_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LG(SPACE) &to BASE_MAC>;
         };
+
         // Переключение на RU (Win: Win+Space + слой BASE_RU_WIN)
+
         to_ru_win: to_ru_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LG(SPACE) &to BASE_RU_WIN>;
         };
+
         // Переключение на EN (Win: Win+Space + слой BASE_WIN)
+
         to_en_win: to_en_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -60,12 +68,16 @@
 
     conditional_layers {
         compatible = "zmk,conditional-layers";
+
         // Если активен русский (Mac) и зажат SYM -> включаем RU_SYM (где . и , нативные)
+
         ru_mac_sym {
             if-layers = <BASE_RU_MAC SYM>;
             then-layer = <RU_SYM>;
         };
+
         // Если активен русский (Win) и зажат SYM -> включаем RU_SYM
+
         ru_win_sym {
             if-layers = <BASE_RU_WIN SYM>;
             then-layer = <RU_SYM>;
@@ -74,25 +86,30 @@
 
     combos {
         compatible = "zmk,combos";
+
         // Комбо L1 + R1 (позиции 30 и 33) для смены языка EN <-> RU
+
         lang_mac_to_ru {
             timeout-ms = <50>;
             key-positions = <30 33>;
             bindings = <&to_ru_mac>;
             layers = <BASE_MAC>;
         };
+
         lang_mac_to_en {
             timeout-ms = <50>;
             key-positions = <30 33>;
             bindings = <&to_en_mac>;
             layers = <BASE_RU_MAC>;
         };
+
         lang_win_to_ru {
             timeout-ms = <50>;
             key-positions = <30 33>;
             bindings = <&to_ru_win>;
             layers = <BASE_WIN>;
         };
+
         lang_win_to_en {
             timeout-ms = <50>;
             key-positions = <30 33>;
@@ -105,83 +122,92 @@
         compatible = "zmk,keymap";
 
         // 0: BASE_MAC (QWERTY + GACS HRM)
+
         mac_layer {
             bindings = <
-                &kp Q       &kp W       &kp E       &kp R       &kp T         &kp Y &kp U       &kp I       &kp O       &kp P
-                &mt LCTRL A &mt LALT S  &mt LGUI D  &mt LSHFT F &kp G         &kp H &mt RSHFT J &mt RGUI K  &mt RALT L  &kp SEMI
-                &kp Z       &kp X       &kp C       &kp V       &kp B         &kp N &kp M       &kp COMMA   &kp DOT     &kp FSLH
-                                                    &lt NAV ESC &lt SYM SPACE &lt NUM RET &lt FUNC BSPC
+&kp Q        &kp W       &kp E       &kp R        &kp T          &kp Y        &kp U          &kp I       &kp O       &kp P
+&mt LCTRL A  &mt LALT S  &mt LGUI D  &mt LSHFT F  &kp G          &kp H        &mt RSHFT J    &mt RGUI K  &mt RALT L  &kp SEMI
+&kp Z        &kp X       &kp C       &kp V        &kp B          &kp N        &kp M          &kp COMMA   &kp DOT     &kp FSLH
+                                     &lt NAV ESC  &lt SYM SPACE  &lt NUM RET  &lt FUNC BSPC
             >;
         };
 
         // 1: BASE_WIN (QWERTY + CAGS HRM)
+
         win_layer {
             bindings = <
-                &kp Q       &kp W       &kp E       &kp R       &kp T         &kp Y &kp U       &kp I       &kp O       &kp P
-                &mt LGUI A  &mt LALT S  &mt LCTRL D &mt LSHFT F &kp G         &kp H &mt RSHFT J &mt RCTRL K &mt RALT L  &kp SEMI
-                &kp Z       &kp X       &kp C       &kp V       &kp B         &kp N &kp M       &kp COMMA   &kp DOT     &kp FSLH
-                                                    &lt NAV ESC &lt SYM SPACE &lt NUM RET &lt FUNC BSPC
+&kp Q       &kp W       &kp E        &kp R        &kp T          &kp Y        &kp U          &kp I        &kp O       &kp P
+&mt LGUI A  &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G          &kp H        &mt RSHFT J    &mt RCTRL K  &mt RALT L  &kp SEMI
+&kp Z       &kp X       &kp C        &kp V        &kp B          &kp N        &kp M          &kp COMMA    &kp DOT     &kp FSLH
+                                     &lt NAV ESC  &lt SYM SPACE  &lt NUM RET  &lt FUNC BSPC
             >;
         };
 
         // 2: BASE_RU_MAC (Адаптивный ЙЦУКЕН без комбо: Ж, Б, Ю, Э на основном слое)
+
         ru_mac_layer {
             bindings = <
-                &kp Q       &kp W       &kp E       &kp R       &kp T         &kp Y &kp U       &kp I       &kp O       &kp P
-                &mt LCTRL A &mt LALT S  &mt LGUI D  &mt LSHFT F &kp G         &kp H &mt RSHFT J &mt RGUI K  &mt RALT L  &kp SEMI // SEMI = Ж
-                &kp Z       &kp X       &kp C       &kp V       &kp B         &kp N &kp M       &kp COMMA   &kp DOT     &kp SQT  // COMMA=Б, DOT=Ю, SQT=Э
-                                                    &lt NAV ESC &lt SYM SPACE &lt NUM RET &lt FUNC BSPC
+&kp Q        &kp W       &kp E       &kp R        &kp T          &kp Y        &kp U          &kp I       &kp O       &kp P
+&mt LCTRL A  &mt LALT S  &mt LGUI D  &mt LSHFT F  &kp G          &kp H        &mt RSHFT J    &mt RGUI K  &mt RALT L  &kp SEMI
+&kp Z        &kp X       &kp C       &kp V        &kp B          &kp N        &kp M          &kp COMMA   &kp DOT     &kp SQT
+                                     &lt NAV ESC  &lt SYM SPACE  &lt NUM RET  &lt FUNC BSPC
             >;
         };
 
         // 3: BASE_RU_WIN (Адаптивный ЙЦУКЕН для Windows)
+
         ru_win_layer {
             bindings = <
-                &kp Q       &kp W       &kp E       &kp R       &kp T         &kp Y &kp U       &kp I       &kp O       &kp P
-                &mt LGUI A  &mt LALT S  &mt LCTRL D &mt LSHFT F &kp G         &kp H &mt RSHFT J &mt RCTRL K &mt RALT L  &kp SEMI // SEMI = Ж
-                &kp Z       &kp X       &kp C       &kp V       &kp B         &kp N &kp M       &kp COMMA   &kp DOT     &kp SQT  // COMMA=Б, DOT=Ю, SQT=Э
-                                                    &lt NAV ESC &lt SYM SPACE &lt NUM RET &lt FUNC BSPC
+&kp Q       &kp W       &kp E        &kp R        &kp T          &kp Y        &kp U          &kp I        &kp O       &kp P
+&mt LGUI A  &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G          &kp H        &mt RSHFT J    &mt RCTRL K  &mt RALT L  &kp SEMI
+&kp Z       &kp X       &kp C        &kp V        &kp B          &kp N        &kp M          &kp COMMA    &kp DOT     &kp SQT
+                                     &lt NAV ESC  &lt SYM SPACE  &lt NUM RET  &lt FUNC BSPC
             >;
         };
 
         // 4: NAV (Навигация + Vim arrows)
+
         nav_layer {
             bindings = <
-                &none     &none    &none    &none     &none       &kp PG_UP &kp HOME  &kp UP    &kp END   &kp INS
-                &kp LCTRL &kp LALT &kp LGUI &kp LSHFT &none       &kp PG_DN &kp LEFT  &kp DOWN  &kp RIGHT &kp DEL
-                &kp LC(Z) &kp LC(X)&kp LC(C)&kp LC(V) &kp LC(Y)   &none     &kp LC(LEFT) &none  &kp LC(RIGHT) &none
-                                            &trans    &none       &kp RET   &kp BSPC
+&none      &none      &none      &none      &none      &kp HOME  &kp PAGE_UP   &kp PAGE_DOWN  &kp END        &kp INS
+&kp LCTRL  &kp LALT   &kp LGUI   &kp LSHFT  &none      &kp LEFT  &kp UP_ARROW  &kp DOWN       &kp RIGHT      &kp DEL
+&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &none     &kp LC(LEFT)  &none          &kp LC(RIGHT)  &none
+                                 &trans     &none      &kp RET   &kp BSPC
             >;
         };
 
         // 5: SYM (Символы кода для EN)
+
         sym_layer {
             bindings = <
-                &kp EXCL  &kp AT   &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET &kp AMPS  &kp ASTRK &kp LPAR  &kp LBKT
-                &kp TILDE &kp GRAVE&kp MINUS &kp EQUAL &kp UNDER  &kp SQT   &kp DOT   &kp COMMA &kp RPAR  &kp RBKT
-                &kp BSLH  &kp PIPE &kp PLUS  &kp LBRC  &none      &kp DQT   &kp RBRC  &kp LBKT  &kp RBKT  &kp QMARK
-                                             &none     &trans     &kp RET   &kp BSPC
+&kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT  &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp LBKT
+&kp TILDE  &kp GRAVE  &kp MINUS  &kp EQUAL  &kp UNDER  &kp SQT    &kp DOT   &kp COMMA  &kp RPAR  &kp RBKT
+&kp BSLH   &kp PIPE   &kp PLUS   &kp LBRC   &none      &kp DQT    &kp RBRC  &kp LBKT   &kp RBKT  &kp QMARK
+                                 &none      &trans     &kp RET    &kp BSPC
             >;
         };
 
         // 6: RU_SYM (Адаптивный SYM для RU: Х, Ъ, Ё + нативные Точка и Запятая)
+
         ru_sym_layer {
             bindings = <
-                &kp EXCL  &kp AT    &kp LS(N3) &kp LS(N4) &kp PRCNT &kp LS(N6) &kp LS(N7) &kp ASTRK &kp LPAR   &kp LBKT  // LBKT = Х
-                &kp TILDE &kp GRAVE &kp MINUS  &kp EQUAL  &kp UNDER &kp LS(N2) &kp FSLH   &kp LS(FSLH) &kp RPAR &kp RBKT // FSLH=., LS(FSLH)=,, RBKT=Ъ
-                &kp BSLH  &kp PIPE  &kp PLUS   &kp LBRC   &kp GRAVE &kp LS(N2) &kp RBRC   &kp LBKT  &kp RBKT   &kp LS(N7) // GRAVE = Ё
-                                               &none      &trans    &kp RET    &kp BSPC
+&kp EXCL   &kp AT     &kp LS(N3)  &kp LS(N4)  &kp PRCNT  &kp LS(N6)  &kp LS(N7)  &kp ASTRK     &kp LPAR  &kp LBKT
+&kp TILDE  &kp GRAVE  &kp MINUS   &kp EQUAL   &kp UNDER  &kp LS(N2)  &kp FSLH    &kp LS(FSLH)  &kp RPAR  &kp RBKT
+&kp BSLH   &kp PIPE   &kp PLUS    &kp LBRC    &kp GRAVE  &kp LS(N2)  &kp RBRC    &kp LBKT      &kp RBKT  &kp LS(N7)
+                                  &none       &trans     &kp RET     &kp BSPC
             >;
         };
 
         // 7: NUM — Вариант А (Нампад 3x3 на левой руке)
+
         num_layer {
             bindings = <
-                &kp FSLH  &kp N7 &kp N8 &kp N9 &kp ASTRK    &none &none     &none    &none    &none
-                &kp MINUS &kp N4 &kp N5 &kp N6 &kp PLUS     &none &kp RSHFT &kp RGUI &kp RALT &kp RCTRL
-                &kp N0    &kp N1 &kp N2 &kp N3 &kp EQUAL    &none &none     &kp DOT  &kp COMMA &none
-                                        &kp ESC &kp DOT     &trans &kp BSPC
+&kp FSLH   &kp N7  &kp N8  &kp N9   &kp ASTRK  &none   &none      &none     &none      &none
+&kp MINUS  &kp N4  &kp N5  &kp N6   &kp PLUS   &none   &kp RSHFT  &kp RGUI  &kp RALT   &kp RCTRL
+&kp N0     &kp N1  &kp N2  &kp N3   &kp EQUAL  &none   &none      &kp DOT   &kp COMMA  &none
+                           &kp ESC  &kp DOT    &trans  &kp BSPC
             >;
+
             /* Вариант Б (Горизонтальный ряд 1-0 сверху — раскомментируйте при необходимости):
             bindings = <
                 &kp N1    &kp N2   &kp N3    &kp N4    &kp N5       &kp N6    &kp N7    &kp N8    &kp N9    &kp N0
@@ -193,12 +219,22 @@
         };
 
         // 8: FUNC (F1-F12, выбор ОС Mac/Win, Bluetooth)
+
         func_layer {
             bindings = <
-                &kp F12 &kp F7 &kp F8 &kp F9 &kp PSCRN    &none        &to BASE_MAC &to BASE_WIN &none &none
-                &kp F11 &kp F4 &kp F5 &kp F6 &none        &none        &kp RSHFT    &kp RGUI     &kp RALT &kp RCTRL
-                &kp F10 &kp F1 &kp F2 &kp F3 &none        &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none &bt BT_CLR
-                                      &none  &none        &none        &trans
+&kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN  &none         &to BASE_MAC  &to BASE_WIN  &none     &none
+&kp F11  &kp F4  &kp F5  &kp F6  &none      &none         &kp RSHFT     &kp RGUI      &kp RALT  &kp RCTRL
+&kp F10  &kp F1  &kp F2  &kp F3  &none      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none     &bt BT_CLR
+                         &none   &none      &none         &trans
+            >;
+        };
+
+        layer_9 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans  &trans
             >;
         };
     };
